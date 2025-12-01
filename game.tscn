@@ -1,0 +1,92 @@
+[gd_scene load_steps=11 format=3 uid="uid://dn8eupju8xlqg"]
+
+[ext_resource type="PackedScene" uid="uid://dqjv05jv2nn5g" path="res://map_modified.tscn" id="1_fc0e3"]
+[ext_resource type="Texture2D" uid="uid://bny6lxcubl21o" path="res://stars.png" id="2_fc0e3"]
+[ext_resource type="Script" uid="uid://bu6jel31q6h2l" path="res://player.gd" id="3_fc0e3"]
+[ext_resource type="Material" uid="uid://bfuaoutnorsvq" path="res://snow_particle.tres" id="3_h2yge"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_7jktm"]
+panorama = ExtResource("2_fc0e3")
+
+[sub_resource type="Sky" id="Sky_1bvp3"]
+sky_material = SubResource("PanoramaSkyMaterial_7jktm")
+
+[sub_resource type="Environment" id="Environment_lquwl"]
+background_mode = 2
+background_color = Color(0.0913826, 0.10711, 0.201299, 1)
+sky = SubResource("Sky_1bvp3")
+ambient_light_source = 3
+ssao_enabled = true
+ssao_radius = 4.44
+ssao_intensity = 4.0
+glow_enabled = true
+glow_bloom = 1.0
+glow_blend_mode = 0
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0, 0, 0, 1)
+fog_density = 1.0
+fog_sky_affect = 0.0
+fog_depth_curve = 0.637279
+fog_depth_begin = 0.0
+fog_depth_end = 63.5
+volumetric_fog_emission = Color(0.174144, 0.174144, 0.174144, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0xm2m"]
+radius = 0.3
+height = 1.5
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0xm2m"]
+emission_shape_offset = Vector3(0, 3.965, 0)
+emission_shape = 3
+emission_box_extents = Vector3(16, 0.085, 16)
+direction = Vector3(-0.435, -1, 0)
+spread = 10.0
+initial_velocity_min = 1.0
+initial_velocity_max = 1.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.01
+scale_max = 0.04
+turbulence_enabled = true
+turbulence_noise_strength = 0.1
+turbulence_influence_min = 0.0
+turbulence_influence_max = 0.015
+collision_mode = 2
+collision_use_scale = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_0xm2m"]
+
+[node name="Game" type="Node3D"]
+
+[node name="map" parent="." instance=ExtResource("1_fc0e3")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_lquwl")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.999944, -0.00138252, -0.0104857, 0, -0.99142, 0.130717, -0.0105765, -0.130709, -0.991364, 0, 0, 0)
+light_color = Color(0.852048, 0.815673, 1, 1)
+light_energy = 0.2
+
+[node name="player" type="CharacterBody3D" parent="." node_paths=PackedStringArray("_camera")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.862367, 11.9618)
+script = ExtResource("3_fc0e3")
+_camera = NodePath("Camera3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="player"]
+shape = SubResource("CapsuleShape3D_0xm2m")
+
+[node name="Camera3D" type="Camera3D" parent="player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.673952, 0)
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="player/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.000613332, 0)
+material_override = ExtResource("3_h2yge")
+cast_shadow = 0
+amount = 1600
+lifetime = 10.0
+preprocess = 10.0
+randomness = 0.1
+visibility_aabb = AABB(-4, -8, -8, 8, 8, 8)
+process_material = SubResource("ParticleProcessMaterial_0xm2m")
+draw_pass_1 = SubResource("SphereMesh_0xm2m")

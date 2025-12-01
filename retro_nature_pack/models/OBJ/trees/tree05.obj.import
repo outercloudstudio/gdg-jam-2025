@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://occ8nji88f06"
+path="res://.godot/imported/tree05.obj-90d681268391380b0f0aea1037fc5602.mesh"
+
+[deps]
+
+files=["res://.godot/imported/tree05.obj-90d681268391380b0f0aea1037fc5602.mesh"]
+
+source_file="res://retro_nature_pack/models/OBJ/trees/tree05.obj"
+dest_files=["res://.godot/imported/tree05.obj-90d681268391380b0f0aea1037fc5602.mesh", "res://.godot/imported/tree05.obj-90d681268391380b0f0aea1037fc5602.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
