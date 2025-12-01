@@ -74,7 +74,7 @@ light_color = Color(0.852048, 0.815673, 1, 1)
 light_energy = 0.2
 
 [node name="player" type="CharacterBody3D" parent="." node_paths=PackedStringArray("_camera", "_step_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.862367, 11.9618)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0210903, -0.0380782, 11.965)
 floor_max_angle = 0.244346
 script = ExtResource("3_fc0e3")
 _camera = NodePath("Camera3D")
