@@ -1,9 +1,11 @@
-[gd_scene load_steps=11 format=3 uid="uid://dn8eupju8xlqg"]
+[gd_scene load_steps=14 format=3 uid="uid://dn8eupju8xlqg"]
 
 [ext_resource type="PackedScene" uid="uid://dqjv05jv2nn5g" path="res://map_modified.tscn" id="1_fc0e3"]
 [ext_resource type="Texture2D" uid="uid://bny6lxcubl21o" path="res://textures/stars.png" id="2_fc0e3"]
 [ext_resource type="Script" uid="uid://bu6jel31q6h2l" path="res://scripts/player.gd" id="3_fc0e3"]
 [ext_resource type="Material" uid="uid://bfuaoutnorsvq" path="res://materials/snow_particle.tres" id="3_h2yge"]
+[ext_resource type="AudioStream" uid="uid://cytg4mqtlmspj" path="res://006_lifeWave2k.mp3" id="5_7jktm"]
+[ext_resource type="AudioStream" uid="uid://d35sy2uu1vc6u" path="res://329037__a23spyro__winter-wind-mash-up-fast-2.wav" id="6_ryrav"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_7jktm"]
 panorama = ExtResource("2_fc0e3")
@@ -56,6 +58,9 @@ collision_use_scale = true
 
 [sub_resource type="SphereMesh" id="SphereMesh_0xm2m"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_ryrav"]
+size = Vector3(10, 10, 1)
+
 [node name="Game" type="Node3D"]
 
 [node name="map" parent="." instance=ExtResource("1_fc0e3")]
@@ -68,10 +73,12 @@ transform = Transform3D(0.999944, -0.00138252, -0.0104857, 0, -0.99142, 0.130717
 light_color = Color(0.852048, 0.815673, 1, 1)
 light_energy = 0.2
 
-[node name="player" type="CharacterBody3D" parent="." node_paths=PackedStringArray("_camera")]
+[node name="player" type="CharacterBody3D" parent="." node_paths=PackedStringArray("_camera", "_step_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.862367, 11.9618)
+floor_max_angle = 0.244346
 script = ExtResource("3_fc0e3")
 _camera = NodePath("Camera3D")
+_step_player = NodePath("AudioStreamPlayer3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="player"]
 shape = SubResource("CapsuleShape3D_0xm2m")
@@ -90,3 +97,28 @@ randomness = 0.1
 visibility_aabb = AABB(-4, -8, -8, 8, 8, 8)
 process_material = SubResource("ParticleProcessMaterial_0xm2m")
 draw_pass_1 = SubResource("SphereMesh_0xm2m")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.770444, 0)
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_7jktm")
+autoplay = true
+parameters/looping = true
+
+[node name="Wind" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_ryrav")
+volume_db = -8.83
+autoplay = true
+
+[node name="Barrier" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 19.4352)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Barrier"]
+shape = SubResource("BoxShape3D_ryrav")
+
+[node name="Barrier2" type="StaticBody3D" parent="."]
+transform = Transform3D(0.5, 0, -0.866025, 0, 1, 0, 0.866025, 0, 0.5, -128.059, 9.53674e-07, -53.5902)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Barrier2"]
+shape = SubResource("BoxShape3D_ryrav")

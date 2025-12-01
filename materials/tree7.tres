@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://drbng707rrf75"]
+
+[ext_resource type="Texture2D" uid="uid://d3e74ljwd0qu4" path="res://textures/tree07_winter.png" id="1_7b16k"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("1_7b16k")
+rim_enabled = true
+rim = 0.08
+texture_filter = 0

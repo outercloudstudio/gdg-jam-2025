@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cudkh623b235f"
-path.s3tc="res://.godot/imported/nightskyemission.png-d2b6c3a23fb8eba6dad98b4a8c67e911.s3tc.ctex"
+uid="uid://d3e74ljwd0qu4"
+path.s3tc="res://.godot/imported/tree07_winter.png-e0bf3a94bbd98037a4e2c419f5bed310.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://textures/nightskyemission.png"
-dest_files=["res://.godot/imported/nightskyemission.png-d2b6c3a23fb8eba6dad98b4a8c67e911.s3tc.ctex"]
+source_file="res://textures/tree07_winter.png"
+dest_files=["res://.godot/imported/tree07_winter.png-e0bf3a94bbd98037a4e2c419f5bed310.s3tc.ctex"]
 
 [params]
 

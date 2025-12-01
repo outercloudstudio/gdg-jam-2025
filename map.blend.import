@@ -45,6 +45,26 @@ _subresources={
 "aurora": {
 "use_external/enabled": true,
 "use_external/path": "uid://c5cbypwtmpw0r"
+},
+"grass_bush.001": {
+"use_external/enabled": true,
+"use_external/path": "uid://cf4nel117kuow"
+},
+"tree02.002": {
+"use_external/enabled": true,
+"use_external/path": "uid://bjwroh0xcbv6i"
+},
+"tree04.001": {
+"use_external/enabled": true,
+"use_external/path": "uid://dpr51k4nx6xnx"
+},
+"tree07": {
+"use_external/enabled": true,
+"use_external/path": "uid://drbng707rrf75"
+},
+"tree08": {
+"use_external/enabled": true,
+"use_external/path": "uid://c38aqho3jstny"
 }
 }
 }

@@ -7,17 +7,20 @@
 [node name="aurora-old" parent="." index="2"]
 visible = false
 
-[node name="Sphere" parent="." index="6"]
+[node name="Sphere" parent="." index="10"]
 visible = false
 
-[node name="tree02_top" parent="." index="8"]
+[node name="tree02_top" parent="." index="12"]
 visible = false
 
-[node name="tree04_top" parent="." index="9"]
+[node name="tree04_top" parent="." index="13"]
 visible = false
 
-[node name="tree07" parent="." index="10"]
+[node name="tree07" parent="." index="14"]
 visible = false
 
-[node name="tree08" parent="." index="11"]
+[node name="tree08" parent="." index="15"]
+visible = false
+
+[node name="grass_bush" parent="." index="16"]
 visible = false

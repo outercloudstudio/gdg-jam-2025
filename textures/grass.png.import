@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d31xlln43wm2q"
-path.s3tc="res://.godot/imported/RandomizedSkymap.t3_04096x02048_print.jpg-aea428e4c08820f373211628a793faac.s3tc.ctex"
+uid="uid://dxd0lvehsa4sp"
+path.s3tc="res://.godot/imported/grass.png-c637977c146fec1b1e97e5c999cb4594.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://textures/RandomizedSkymap.t3_04096x02048_print.jpg"
-dest_files=["res://.godot/imported/RandomizedSkymap.t3_04096x02048_print.jpg-aea428e4c08820f373211628a793faac.s3tc.ctex"]
+source_file="res://textures/grass.png"
+dest_files=["res://.godot/imported/grass.png-c637977c146fec1b1e97e5c999cb4594.s3tc.ctex"]
 
 [params]
 

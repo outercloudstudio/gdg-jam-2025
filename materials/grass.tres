@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://cf4nel117kuow"]
+
+[ext_resource type="Texture2D" uid="uid://dxd0lvehsa4sp" path="res://textures/grass.png" id="1_oysvd"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("1_oysvd")
+rim_enabled = true
+rim = 0.08
+texture_filter = 0
